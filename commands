@@ -1,0 +1,24 @@
+kill $(ss -ltnp | grep ':5000' | grep -oP 'pid=\K[0-9]+') 2>/dev/null
+cd ~/Downloads/wallet-free-escrow-v19/server
+npm run dev
+
+
+curl http://localhost:5000/api/health
+curl http://localhost:5000/api/health/deep
+cd ~/Downloads/wallet-free-escrow-v19/server && npm run check
+
+
+cd ~/Downloads/wallet-free-escrow-v19/server && npm test
+cd ~/Downloads/wallet-free-escrow-v19/blockchain && npm install && npx hardhat test
+
+
+cp ~/Downloads/wallet-free-escrow-v18/blockchain/.env ~/Downloads/wallet-free-escrow-v19/blockchain/.env
+cd ~/Downloads/wallet-free-escrow-v19/blockchain && node scripts/benchmark.js
+
+cd ~/Downloads/wallet-free-escrow-v19/client
+npm install
+npm start
+
+  
+cd ~/Downloads/wallet-free-escrow-v19/server
+node scripts/makeAdmin.js your-signup-email@example.com
